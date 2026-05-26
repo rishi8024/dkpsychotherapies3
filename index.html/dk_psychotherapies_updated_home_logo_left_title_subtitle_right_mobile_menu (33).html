@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DK Psychotherapies</title>
+  <meta name="description" content="Virtual psychotherapy for depression, anxiety and OCD. Flexible, secure online sessions." />
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FAF3E0;
+      --bg-2:#F5E9D2;
+      --text:#2E2E2E;
+      --muted:#8c8c8c;
+      --accent:#C1A57B;
+      --container:clamp(16rem, 95vw, 1400px);
+      --radius:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.15);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+
+    .nav{position:sticky;top:0;z-index:50;background:rgba(250,243,224,.95);backdrop-filter:saturate(180%) blur(6px);border-bottom:1px solid rgba(0,0,0,.05)}
+    .nav-inner{max-width:var(--container);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;position:relative}
+    .brand{font-family:"Cormorant Garamond",serif;font-weight:700;letter-spacing:.06em}
+    .brand a{color:var(--text);text-decoration:none;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+    .menu{display:flex;gap:36px}
+    .menu a{color:var(--text);text-decoration:none;opacity:.85;letter-spacing:.08em}
+    .menu a:hover{opacity:1}
+    .burger{display:none}
+
+    @media (max-width:860px){
+      .menu{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+      .burger{display:none}
+
+      .hero .inner{flex-direction:column;align-items:center;width:100%}
+      .hero .content{width:100%}
+      .hero .logo{display:none}
+      .hero .title{width:100%;justify-content:center;text-align:center}
+      .hero .title img{display:inline-block;height:40px}
+      .hero .lead{max-width:65ch;text-align:center;margin-left:auto;margin-right:auto}
+      .cta-row{justify-content:center}
+
+      .grid4{grid-template-columns:1fr}
+      .feature{max-width:92vw;margin-left:auto;margin-right:auto}
+    }
+
+    .hero{background:var(--bg);padding:60px 20px;text-align:center}
+    .hero .inner{max-width:var(--container);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px}
+    .hero .content{flex:1;text-align:center}
+    .hero .title{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(2.6rem,6vw,5rem);margin:0 0 20px 0;display:inline-flex;align-items:center;gap:14px;justify-content:center}
+    .hero .title img{display:none;height:42px;width:auto}
+    .hero .lead{font-size:1.05rem;line-height:1.6;color:#222;margin:0 auto 22px auto;max-width:65ch}
+    .cta-row{margin-top:10px}
+    .btn{appearance:none;border:1.5px solid var(--accent);background:transparent;color:var(--text);padding:14px 32px;border-radius:6px;cursor:pointer;font-weight:600;font-size:1.05rem}
+    .btn:hover{background:var(--accent);color:white}
+    .hero .logo{flex:0 0 280px;display:flex;justify-content:center;align-items:center}
+    .hero .logo img{max-width:100%;height:auto}
+
+    @media (max-width:860px){
+      .hero .inner{flex-direction:column;align-items:center}
+      .hero .logo{display:none}
+      .hero .title img{display:inline-block}
+    }
+
+    section{background:var(--bg)}
+    .section{max-width:var(--container);margin:auto;padding:90px 20px;text-align:center}
+    h2{font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 .6em}
+
+    #specializations .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;text-align:left}
+    .feature{background:white;border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);color:var(--text);font-size:0.9rem;display:flex;flex-direction:column;justify-content:flex-start;min-height:220px;text-align:left}
+    .feature h3{font-family:"Cormorant Garamond",serif;font-size:1.2rem;margin:.2em 0 .5em}
+
+    @media (max-width:860px){
+      #specializations .grid4{grid-template-columns:1fr}
+    }
+      /* Forms & pages */
+    #contact{background:#FBF8F1;color:#2E2E2E}
+    #contact .section{max-width:900px}
+    #contact h2{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,4vw,3rem);text-align:center;margin-bottom:.35em}
+    #contact .form-intro{max-width:60ch;margin:0 auto 22px auto;text-align:center;color:#5a5a5a}
+
+    form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+    label{font-weight:600;font-size:1rem;color:#3b3b3b}
+    label.req::after{content:" *";color:#b57d3b;font-weight:700}
+    input,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #DFE6DB;background:white;font:inherit}
+    input::placeholder, textarea::placeholder{color:#9aa09a}
+    input:focus, textarea:focus{outline:none;border-color:#C1A57B;box-shadow:0 0 0 3px rgba(193,165,123,.18)}
+    textarea{min-height:160px;resize:vertical}
+    .full{grid-column:1/-1}
+    .submit{background:var(--accent);color:white;border:none;padding:14px 24px;border-radius:999px;font-weight:700;cursor:pointer}
+    .submit:hover{filter:brightness(1.06)}
+    .success-message{display:none;margin-top:16px;color:green;font-weight:600}
+
+    footer{background:var(--bg-2);color:#3a3a3a}
+    footer .section{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.95rem;max-width:var(--container);padding:40px 20px;margin:auto}
+    footer a{color:#2E2E2E}
+
+    .page{display:none}
+    .page:target{display:block;position:fixed;inset:0;z-index:1000;background:var(--bg);color:var(--text);overflow:auto}
+    .page .wrap{max-width:clamp(16rem,90vw,850px);margin:0 auto;padding:48px 20px 80px}
+    .page h1{font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,4vw,2.4rem);margin:0 0 .6em}
+    .page .back{display:inline-block;margin-bottom:24px;text-decoration:none;font-weight:600;border:1.5px solid var(--accent);padding:10px 16px;border-radius:999px}
+    .page .back:hover{background:var(--accent);color:white}
+
+    .brand-logo{height:28px;width:auto;display:block}
+  @media (max-width:860px){.brand-logo{height:24px}}
+
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand"><a href="#home" aria-label="DK Psychotherapies home">
+        <img class="brand-logo" src="./dklogo.png" alt="DK Psychotherapies logo"/>
+        <span>DK Psychotherapies</span>
+      </a></div>
+      <nav class="menu">
+        <a href="#home">HOME</a>
+        <a href="#accreditation">ACCREDITATION</a>
+        <a href="#about">ABOUT</a>
+        <a href="#specializations">THERAPIES</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="inner">
+      <div class="content">
+        <h1 class="title">DK PSYCHOTHERAPIES</h1>
+        <p class="lead">At DK Psychotherapies, we offer highly specialised, evidence-based therapy in both online and in-person formats, supporting individuals through a wide range of mental health challenges. With over 20 years of experience in clinical mental health, our services are designed to help you feel better, build resilience, and regain a sense of control in your life.<br><br>At DK Psychotherapies, we are committed to creating a safe, respectful, and culturally sensitive space where healing can begin. Whether you're managing day-to-day stress or working through complex trauma, we’re here to support your journey to mental and emotional well-being.</p>
+        <div class="cta-row"><a class="btn" href="#contact">Contact</a></div>
+      </div>
+    </div>
+  </main>
+
+  <hr class="section-divider">
+
+  <section id="accreditation" class="section" style="background:var(--bg-2)">
+    <h2>Professional Accreditation and Registration</h2>
+    <ul style="max-width:70ch;margin:0 auto;text-align:left;line-height:1.7">
+      <li>British Association for Behavioural and Cognitive Psychotherapies (BABCP)</li>
+      <li>EMDR UK & Europe Accredited Committee</li>
+      <li>Nursing and Midwifery Council (NMC)</li>
+      <li>Graduate basis registration held with British Psychological Society (BPS)</li>
+    </ul>
+  </section>
+
+  <hr class="section-divider">
+
+  <section id="about" class="section">
+    <div class="card" style="background:white;border:1px solid rgba(0,0,0,.06);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow);max-width:var(--container);margin:auto;text-align:left">
+      <h2>About</h2>
+      <p>My name is Daljeet Kaur, founder of DK Psychotherapies. I bring over 20 years of experience in mental health care, having worked across the NHS in acute, urgent, secondary, and primary services as both a Senior Mental Health Nurse and Psychotherapist. Alongside this, I have over five years of private practice experience, offering CBT, EMDR, and integrative approaches to support a wide range of mental health needs.</p>
+      <p>I believe therapy should provide a safe, compassionate, and non-judgmental space where people can feel truly heard and begin to heal. My approach combines professional expertise with empathy and respect, helping clients build resilience and find balance in their lives.</p>
+      <p>Outside of work, I enjoy nature, long walks, and meditation, which help me stay grounded and present for my clients. I am also deeply drawn to spirituality and the search for inner peace, with my own practice in meditation and reflection enhancing the therapeutic work I do. I believe that healing happens on many levels, and creating a trusting connection allows clients to feel seen, validated, and supported.</p>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <section id="specializations" class="section">
+    <h2>Therapies and Approaches</h2>
+    <div class="grid4" style="max-width:var(--container);margin:auto">
+      <div class="feature">
+        <h3>CBT</h3>
+        <p>Evidence-based Cognitive Behavioural Therapy to address negative thought patterns and behaviours.</p>
+      </div>
+      <div class="feature">
+        <h3>EMDR</h3>
+        <p>Accredited Eye Movement Desensitization and Reprocessing therapy for trauma and PTSD recovery.</p>
+      </div>
+      <div class="feature">
+        <h3>Integrative Approaches</h3>
+        <p>Blending counselling, solution-focused therapy, DBT, mindfulness, and compassion-focused therapy.</p>
+      </div>
+      <div class="feature">
+        <h3>Mental Health Nursing & Support</h3>
+        <p>Risk assessment, ongoing management, and referral support for psychiatrists or specialists when needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <section id="contact" class="section">
+    <h2>Get in Touch</h2>
+    <p class="form-intro">Please share your details below and we will respond shortly.</p>
+    <form id="contactForm" action="https://formspree.io/f/xkgvykqa" method="POST" style="max-width:900px;margin:0 auto">
+      <div>
+        <label class="req" for="first_name">First name</label>
+        <input type="text" id="first_name" name="first_name" required>
+      </div>
+      <div>
+        <label class="req" for="last_name">Last name</label>
+        <input type="text" id="last_name" name="last_name" required>
+      </div>
+
+      <div class="full">
+        <label class="req" for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="full">
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" name="phone">
+      </div>
+
+      <div class="full">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="How can we help?"></textarea>
+      </div>
+
+      <button type="submit" class="submit">Submit</button>
+      <div class="success-message">Thank you for contacting us. We'll be in touch soon!</div>
+      <input type="hidden" name="form_name" value="Website Contact" />
+    </form>
+  </section>
+
+  <footer>
+    <div class="section">
+      <div>&copy; 2025 DK Psychotherapies. All rights reserved.</div>
+      <div><a href="#privacy">Privacy Policy</a></div>
+    </div>
+  </footer>
+
+  <div id="privacy" class="page">
+    <div class="wrap">
+      <a href="#" class="back">&larr; Back</a>
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> September 10, 2025</p>
+      <p>Your privacy is important to us. This policy explains how DK Psychotherapies collects, uses, and protects your personal data when you use this site and services.</p>
+      <p>We will never share your personal information with third parties without consent, except where required by law. All data is processed securely in compliance with GDPR and professional ethical standards.</p>
+      <p>By contacting us through this website, you agree to the collection and use of information in accordance with this policy.</p>
+    </div>
+  </div>
+
+  <script>
+
